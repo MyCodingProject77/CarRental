@@ -1,0 +1,467 @@
+Customer.cs
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace CarRental
+{
+    public partial class Customer : Form
+    {
+        public Customer()
+        {
+            InitializeComponent();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("insert into customers Values(@customerid,@customername,@gender,@email,@phone)", con);
+            cnn.Parameters.AddWithValue("@CustomerId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@CustomerName", textBox2.Text);
+            cnn.Parameters.AddWithValue("@Gender", comboBox1.GetItemText(comboBox1.SelectedItem));
+            cnn.Parameters.AddWithValue("@Email", textBox3.Text);
+            cnn.Parameters.AddWithValue("@Phone", textBox4.Text);
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Saved");
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from customers", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("update customers set customername=@customername,gender=@gender,email=@email,phone=@phone where customerid=@customerid", con);
+            cnn.Parameters.AddWithValue("@CustomerId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@CustomerName", textBox2.Text);
+            cnn.Parameters.AddWithValue("@Gender", comboBox1.GetItemText(comboBox1.SelectedItem));
+            cnn.Parameters.AddWithValue("@Email", textBox3.Text);
+            cnn.Parameters.AddWithValue("@Phone", textBox4.Text);
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Updated");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("delete from customers where customerid=@customerid", con);
+            cnn.Parameters.AddWithValue("@CustomerId", int.Parse(textBox1.Text));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Deleted");
+        }
+
+        private void Customer_Load(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from customers", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+    }
+}
+
+
+
+
+ 
+
+
+ Car.cs
+
+ using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace CarRental
+{
+    public partial class Car : Form
+    {
+        public Car()
+        {
+            InitializeComponent();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("insert into cars Values(@carid,@carname,@carnumber,@carmodel,@rentprice,@carstatus)", con);
+            cnn.Parameters.AddWithValue("@CarId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@CarName", textBox2.Text);
+            cnn.Parameters.AddWithValue("@CarNumber", textBox3.Text);
+            cnn.Parameters.AddWithValue("@CarModel", textBox4.Text);
+            cnn.Parameters.AddWithValue("@RentPrice", int.Parse(textBox5.Text));
+            cnn.Parameters.AddWithValue("@CarStatus", textBox6.Text);
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Saved");
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from cars", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("update cars set carname=@carname,carnumber=@carnumber,carmodel=@carmodel,rentprice=@rentprice,carstatus=@carstatus where carid=@carid", con);
+            cnn.Parameters.AddWithValue("@CarId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@CarName", textBox2.Text);
+            cnn.Parameters.AddWithValue("@CarNumber", textBox3.Text);
+            cnn.Parameters.AddWithValue("@CarModel", textBox4.Text);
+            cnn.Parameters.AddWithValue("@RentPrice", int.Parse(textBox5.Text));
+            cnn.Parameters.AddWithValue("@CarStatus", textBox6.Text);
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Updated");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("delete from cars where carid=@carid", con);
+            cnn.Parameters.AddWithValue("@CarId", int.Parse(textBox1.Text));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Deleted");
+        }
+
+        private void Car_Load(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from cars", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            textBox1.Text = "";
+            textBox2.Text = "";
+            textBox3.Text = "";
+            textBox4.Text = "";
+            textBox5.Text = "";
+            textBox6.Text = "";
+        }
+    }
+}
+
+
+
+
+   Rental.cs
+
+   using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace CarRental
+{
+    public partial class Rental : Form
+    {
+        public Rental()
+        {
+            InitializeComponent();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("insert into rentals Values(@rentalid,@customername,@carnumber,@startdate,@enddate,@total)", con);
+            cnn.Parameters.AddWithValue("@RentalId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@CustomerName", textBox2.Text);
+            cnn.Parameters.AddWithValue("@CarNumber", textBox3.Text);
+            cnn.Parameters.AddWithValue("@StartDate", dateTimePicker1.Value.Date);
+            cnn.Parameters.AddWithValue("@EndDate", dateTimePicker2.Value.Date);
+            cnn.Parameters.AddWithValue("@Total", int.Parse(textBox4.Text));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Saved");
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from rentals", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("update rentals set customername=@customername,carnumber=@carnumber,startdate=@startdate,enddate=@enddate,total=@total where rentalid=@rentalid", con);
+            cnn.Parameters.AddWithValue("@RentalId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@CustomerName", textBox2.Text);
+            cnn.Parameters.AddWithValue("@CarNumber", textBox3.Text);
+            cnn.Parameters.AddWithValue("@StartDate", dateTimePicker1.Value.Date);
+            cnn.Parameters.AddWithValue("@EndDate", dateTimePicker2.Value.Date);
+            cnn.Parameters.AddWithValue("@Total", int.Parse(textBox4.Text));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Updated");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("delete from rentals where rentalid=@rentalid", con);
+            cnn.Parameters.AddWithValue("@RentalId", int.Parse(textBox1.Text));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Deleted");
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            textBox1.Text = "";
+            textBox2.Text = "";
+            textBox3.Text = "";
+            textBox4.Text = "";
+        }
+
+        private void Rental_Load(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from rentals", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+    }
+}
+
+
+
+
+    Driver.cs
+
+   using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace CarRental
+{
+    public partial class Driver : Form
+    {
+        public Driver()
+        {
+            InitializeComponent();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("insert into drivers Values(@driverid,@name,@phone)", con);
+            cnn.Parameters.AddWithValue("@DriverId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@Name", textBox2.Text);
+            cnn.Parameters.AddWithValue("@Phone", textBox3.Text);
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Saved");
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from drivers", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("update drivers set name=@name,phone=@phone where driverid=@driverid", con);
+            cnn.Parameters.AddWithValue("@DriverId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@Name", textBox2.Text);
+            cnn.Parameters.AddWithValue("@Phone", textBox3.Text);
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Updated");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("delete from drivers where driverid=@driverid", con);
+            cnn.Parameters.AddWithValue("@DriverId", int.Parse(textBox1.Text));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Deleted");
+        }
+
+        private void Driver_Load(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from drivers", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+    }
+}
+
+
+
+
+   Maintenance.cs
+
+   using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace CarRental
+{
+    public partial class Maintenance : Form
+    {
+        public Maintenance()
+        {
+            InitializeComponent();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("insert into maintenance Values(@mid,@type,@cost)", con);
+            cnn.Parameters.AddWithValue("@MId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@Type", comboBox1.GetItemText(comboBox1.SelectedItem));
+            cnn.Parameters.AddWithValue("@Cost", Convert.ToInt32(comboBox2.SelectedItem));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Saved");
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from maintenance", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("update maintenance set type=@type,cost=@cost where mid=@mid", con);
+            cnn.Parameters.AddWithValue("@MId", int.Parse(textBox1.Text));
+            cnn.Parameters.AddWithValue("@Type", comboBox1.GetItemText(comboBox1.SelectedItem));
+            cnn.Parameters.AddWithValue("@Cost", Convert.ToInt32(comboBox2.SelectedItem));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Updated");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("delete from maintenance where mid=@mid", con);
+            cnn.Parameters.AddWithValue("@MId", int.Parse(textBox1.Text));
+            cnn.ExecuteNonQuery();
+            con.Close();
+            MessageBox.Show("Record Deleted");
+        }
+
+        private void Maintenance_Load(object sender, EventArgs e)
+        {
+            SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-DASLLN7;Initial Catalog=RentalDB;Integrated Security=True;TrustServerCertificate=True");
+            con.Open();
+            SqlCommand cnn = new SqlCommand("Select * from maintenance", con);
+            SqlDataAdapter da = new SqlDataAdapter(cnn);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            dataGridView1.DataSource = table;
+        }
+    }
+}
